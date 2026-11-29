@@ -1,0 +1,33 @@
+name: Release Obsidian plugin
+
+on:
+  push:
+    tags:
+      - "*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check version matches tag
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          ver="$(node -p "require('./manifest.json').version")"
+          if [ "$tag" != "$ver" ] && [ "v$ver" != "$tag" ]; then
+            echo "Tag $tag does not match manifest version $ver" >&2
+            exit 1
+          fi
+
+      - name: Create release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          gh release create "$tag" \
+            --title="$tag" \
+            --draft=false \
+            main.js manifest.json styles.css

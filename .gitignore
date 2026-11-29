@@ -1,0 +1,5 @@
+.DS_Store
+*.bak
+*.bak2
+data.json
+node_modules/
