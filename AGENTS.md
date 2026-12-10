@@ -44,7 +44,7 @@ always `opencode` and only the password varies (`OPENCODE_PASSWORD` server-side)
 | health | `GET /api/project` |
 | models | `GET /api/model` → `{ data: [{ providerID, id, name }] }` |
 | new session | `POST /api/session` `{ location: { directory } }` → `data.id` |
-| prompt | `POST /api/session/{id}/prompt` `{ prompt: { text } }` |
+| prompt | `POST /api/session/{id}/prompt` `{ text }` (top-level; verified against `GET /openapi.json`) |
 | model | `POST /api/session/{id}/model` `{ model: { providerID, id } }` |
 | transcript | `GET /api/session/{id}/message` (polled) |
 | permissions | `GET /api/session/{id}/permission` → pending requests |

@@ -580,7 +580,7 @@ class OpencodeView extends ItemView {
     this.setBusy(true);
 
     try {
-      await this.req('POST', '/api/session/' + this.sessionId + '/prompt', { prompt: { text: promptText } });
+      await this.req('POST', '/api/session/' + this.sessionId + '/prompt', { text: promptText });
       this.startPolling();
     } catch (e) {
       this.messages[this.messages.length - 1].text = 'Error: ' + e.message;
