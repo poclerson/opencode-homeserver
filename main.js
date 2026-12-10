@@ -574,6 +574,7 @@ class OpencodeView extends ItemView {
     } catch (e) {
       new Notice('OpenCode: ' + e.message);
     }
+    if (this.inputEl) this.inputEl.focus();
   }
 
   async refreshCommands() {
