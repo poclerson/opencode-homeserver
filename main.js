@@ -355,6 +355,7 @@ class OpencodeView extends ItemView {
     this.sessionsEl = bottom.createDiv({ cls: 'oc-mention-popup oc-sessions-popup' });
     this.sessionsEl.style.display = 'none';
     this.sessionsEl.addEventListener('mousedown', (e) => e.preventDefault());
+    this.installSessionsOutsideCloser();
 
     // input
     const inputArea = bottom.createDiv({ cls: 'oc-input-area oc-composer' });
@@ -443,6 +444,24 @@ class OpencodeView extends ItemView {
 
   async onClose() {
     if (this.pollTimer) { clearInterval(this.pollTimer); this.pollTimer = null; }
+    this.removeSessionsOutsideCloser();
+  }
+
+  installSessionsOutsideCloser() {
+    if (!this.sessionsEl || this._onSessionsOutsideClick) return;
+    this._onSessionsOutsideClick = (e) => {
+      if (!this.sessionsEl || this.sessionsEl.style.display === 'none') return;
+      const t = e.target;
+      if (t && (this.sessionsEl.contains(t) || (this.historyBtn && this.historyBtn.contains(t)))) return;
+      this.sessionsEl.style.display = 'none';
+    };
+    document.addEventListener('click', this._onSessionsOutsideClick, true);
+  }
+
+  removeSessionsOutsideCloser() {
+    if (!this._onSessionsOutsideClick) return;
+    document.removeEventListener('click', this._onSessionsOutsideClick, true);
+    this._onSessionsOutsideClick = null;
   }
 
   // ---------- HTTP ----------
