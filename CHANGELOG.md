@@ -3,6 +3,12 @@
 All notable changes to this plugin are documented here.
 The version in `package.json`, `manifest.json` and `versions.json` is kept in sync.
 
+## [0.6.1] - 2026-12-10
+
+### Fixed
+
+- Messages rendered newest-first and the Stop button stayed red after replies finished. The server returns `GET /api/session/{id}/message` newest-first; the plugin now normalizes to chronological (oldest-first) order on ingestion, which also fixes completion detection during polling (it was examining the oldest assistant entry, whose `tool-calls` finish never counts as done).
+
 ## [0.6.0] - 2026-12-10
 
 ### Added
