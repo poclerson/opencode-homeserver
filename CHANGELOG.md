@@ -3,6 +3,12 @@
 All notable changes to this plugin are documented here.
 The version in `package.json`, `manifest.json` and `versions.json` is kept in sync.
 
+## [0.3.1] - 2026-12-09
+
+### Fixed
+
+- Sending a message failed with `Missing key at ["text"]`: the prompt request nested the text under a `prompt` key, but `POST /api/session/{id}/prompt` requires a top-level `text` (verified against the server's `GET /openapi.json`).
+
 ## [0.3.0] - 2026-12-09
 
 ### Added
