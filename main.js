@@ -15,6 +15,13 @@ const ICONS = {
   history: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>',
   'message-plus': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>',
   grip: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg>',
+  terminal: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>',
+  search: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  pen: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>',
+  wrench: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  sparkles: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9z"/></svg>',
+  chevron: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  x: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
 };
 
 const STYLES = `
@@ -25,7 +32,7 @@ const STYLES = `
 .oc-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-faint); flex: 0 0 8px; }
 .oc-status { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .oc-messages { flex: 1; overflow-y: auto; padding: 18px 16px 10px; display: flex; flex-direction: column; gap: 22px; }
-.oc-messages, .oc-msg, .oc-body, .oc-worked, .oc-perm-detail { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+.oc-messages, .oc-msg, .oc-body, .oc-worked, .oc-activity, .oc-step, .oc-step-body, .oc-step-input, .oc-step-output, .oc-perm-detail { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 .oc-view button, .oc-view select, .oc-view .oc-chip-x { -webkit-user-select: none; user-select: none; }
 .oc-messages ::selection { background: var(--text-selection, rgba(125, 165, 255, 0.35)); }
 .oc-empty { margin: auto; text-align: center; color: var(--text-muted); max-width: 240px; padding: 24px 0; }
@@ -45,6 +52,33 @@ const STYLES = `
 .oc-worked { display: flex; align-items: center; gap: 7px; color: var(--text-faint); font-size: 12px; margin-top: 10px; }
 .oc-worked-icon { display: inline-flex; flex: 0 0 auto; }
 .oc-worked-icon svg { width: 14px; height: 14px; display: block; }
+.oc-activity { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 12.5px; margin-bottom: 10px; min-width: 0; }
+.oc-activity-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oc-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--background-modifier-border); border-top-color: var(--interactive-accent); animation: oc-spin 0.8s linear infinite; flex: 0 0 14px; display: inline-block; box-sizing: border-box; }
+@keyframes oc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .oc-spinner { animation: none; } }
+.oc-step { border: 1px solid var(--background-modifier-border); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+.oc-step-head { display: flex; align-items: center; gap: 8px; cursor: pointer; min-width: 0; }
+.oc-step-static { cursor: default; }
+.oc-step-icon { display: inline-flex; color: var(--text-muted); flex: 0 0 auto; }
+.oc-step-icon svg { width: 15px; height: 15px; display: block; }
+.oc-step-title { font-size: 13px; font-weight: 600; color: var(--text-normal); white-space: nowrap; flex: 0 0 auto; }
+.oc-step-detail { font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-family: var(--font-monospace); }
+.oc-step-chevron { display: inline-flex; color: var(--text-faint); flex: 0 0 auto; margin-left: auto; transition: transform 0.15s ease; }
+.oc-step-chevron svg { width: 14px; height: 14px; display: block; }
+.oc-step.is-expanded .oc-step-chevron { transform: rotate(180deg); }
+.oc-step-status { display: inline-flex; align-items: center; flex: 0 0 auto; color: var(--text-faint); margin-left: 6px; }
+.oc-step-chevron + .oc-step-status { margin-left: 2px; }
+.oc-step:not(.is-expanded) .oc-step-chevron { margin-left: auto; }
+.oc-step-status svg { width: 15px; height: 15px; display: block; }
+.oc-step-status-completed { color: var(--text-success); }
+.oc-step-status-error { color: var(--text-error); }
+.oc-step-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); display: inline-block; }
+.oc-step-body { display: none; margin-top: 8px; }
+.oc-step.is-expanded .oc-step-body { display: block; }
+.oc-step-input, .oc-step-output { font-family: var(--font-monospace); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--background-primary); border: 1px solid var(--background-modifier-border); border-radius: 8px; padding: 8px; max-height: 260px; overflow-y: auto; color: var(--text-normal); }
+.oc-step-input { margin-bottom: 8px; color: var(--text-muted); }
+.oc-reasoning-body { font-family: inherit; font-size: 13px; line-height: 1.6; color: var(--text-muted); background: transparent; border: none; padding: 0; max-height: 300px; overflow-y: auto; }
 .oc-msg-actions { display: flex; align-items: center; justify-content: flex-end; margin-top: 2px; }
 .oc-copy-btn { width: 28px; height: 28px; border: none; border-radius: 6px; background: transparent; color: var(--text-faint); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; margin: 0; flex: 0 0 28px; box-shadow: none; }
 .oc-copy-btn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
@@ -185,6 +219,7 @@ class OpencodeView extends ItemView {
     this.sessions = [];
     this.turnStartedAt = null;
     this.forceScroll = false;
+    this.expandedSteps = new Set();
   }
 
   getViewType() { return VIEW_TYPE; }
@@ -1028,11 +1063,24 @@ class OpencodeView extends ItemView {
         const lastAssistant = assistants[assistants.length - 1];
         const errText = this.turnErrorText(msgs);
         if (assistants.length > 0) {
-          const text = (lastAssistant.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
-          if (text) {
-            this.messages[this.messages.length - 1].text = text;
+          let lastUserIdx = -1;
+          msgs.forEach((mm, i) => { if (mm.type === 'user') lastUserIdx = i; });
+          let turnAsst = msgs.slice(lastUserIdx + 1).filter(mm => mm.type === 'assistant');
+          if (!turnAsst.length) turnAsst = assistants.slice(-1);
+          const placeholder = this.messages[this.messages.length - 1];
+          const steps = [];
+          let fullText = '';
+          for (const a of turnAsst) {
+            for (const s of this.stepsFromContent(a.content, a.id)) {
+              steps.push(s);
+              if (s.kind === 'text') fullText += s.text;
+            }
+          }
+          if (steps.length) placeholder.steps = steps;
+          if (fullText) {
+            placeholder.text = fullText;
           } else if (errText) {
-            this.messages[this.messages.length - 1].text = errText;
+            placeholder.text = errText;
           }
           this.renderMessages();
         } else if (errText) {
@@ -1220,10 +1268,11 @@ class OpencodeView extends ItemView {
           const parsed = this.splitAttachments(m.text || '');
           this.messages.push({ role: 'user', text: parsed.text, attachments: files.concat(parsed.attachments) });
         } else if (m.type === 'assistant') {
-          const rawText = (m.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+          const steps = this.stepsFromContent(m.content, m.id);
+          const rawText = steps.filter(s => s.kind === 'text').map(s => s.text).join('');
           const text = rawText || this.turnErrorText([m]);
           const durationMs = (m.time && m.time.completed && m.time.created) ? m.time.completed - m.time.created : undefined;
-          this.messages.push({ role: 'assistant', text, durationMs });
+          this.messages.push({ role: 'assistant', text, steps: steps.length ? steps : undefined, durationMs });
         }
       }
       const assistants = msgs.filter(m => m.type === 'assistant');
@@ -1275,6 +1324,153 @@ class OpencodeView extends ItemView {
     }
   }
 
+  summarizeToolInput(name, input) {
+    const pick = (keys) => {
+      for (const k of keys) {
+        const v = input ? input[k] : null;
+        if (typeof v === 'string' && v) return v;
+      }
+      return '';
+    };
+    let raw = '';
+    if (name === 'read' || name === 'edit' || name === 'write') raw = pick(['filePath', 'path']);
+    else if (name === 'shell' || name === 'bash') raw = pick(['command']);
+    else if (name === 'grep') { const p = pick(['pattern']); const path = pick(['path']); raw = p + (path ? ' in ' + path : ''); }
+    else if (name === 'glob' || name === 'list') raw = pick(['pattern', 'path']);
+    else if (name === 'skill') raw = pick(['id', 'name']);
+    else if (name === 'webfetch') raw = pick(['url']);
+    else if (name === 'websearch') raw = pick(['query']);
+    else if (name === 'task') raw = pick(['description', 'prompt']);
+    else {
+      raw = pick(['command', 'filePath', 'path', 'url', 'query', 'pattern', 'id', 'course_id', 'range', 'name']);
+      if (!raw && input && typeof input === 'object') {
+        const vals = Object.values(input).filter(v => typeof v === 'string');
+        raw = vals[0] || '';
+      }
+    }
+    let detail = String(raw || '').replace(/\s+/g, ' ').trim();
+    if ((name === 'read' || name === 'edit' || name === 'write') && detail) detail = detail.split('/').pop();
+    if (detail.length > 90) detail = detail.slice(0, 90) + '…';
+    return { detail, detailFull: String(raw || '').trim() };
+  }
+
+  toolIconFor(name) {
+    const n = String(name || '').toLowerCase();
+    if (n === 'shell' || n === 'bash' || n.includes('exec')) return 'terminal';
+    if (n === 'read' || n === 'write') return 'file';
+    if (n === 'edit' || n === 'patch' || n === 'apply_patch') return 'pen';
+    if (n === 'grep' || n === 'glob' || n === 'search' || n.includes('search')) return 'search';
+    if (n === 'skill') return 'sparkles';
+    if (n === 'task') return 'bot';
+    return 'wrench';
+  }
+
+  stepsFromContent(content, assistantId) {
+    const steps = [];
+    (content || []).forEach((part, idx) => {
+      const baseId = (assistantId || 'msg') + ':' + idx;
+      if (part.type === 'text' && part.text) {
+        steps.push({ kind: 'text', text: part.text });
+      } else if (part.type === 'reasoning' && part.text) {
+        steps.push({ kind: 'reasoning', id: baseId, text: part.text });
+      } else if (part.type === 'tool') {
+        const st = part.state || {};
+        const status = st.status || (part.time && part.time.completed ? 'completed' : (part.time && part.time.ran ? 'running' : 'pending'));
+        const summary = this.summarizeToolInput(part.name || 'tool', st.input || {});
+        const output = Array.isArray(st.content)
+          ? st.content.filter(c => c.type === 'text' && c.text).map(c => c.text).join('\n')
+          : '';
+        steps.push({
+          kind: 'tool',
+          id: part.id || baseId,
+          name: part.name || 'tool',
+          status,
+          detail: summary.detail,
+          detailFull: summary.detailFull,
+          output,
+        });
+      }
+    });
+    return steps;
+  }
+
+  toggleStep(id, el) {
+    if (!this.expandedSteps) this.expandedSteps = new Set();
+    if (this.expandedSteps.has(id)) this.expandedSteps.delete(id);
+    else this.expandedSteps.add(id);
+    el.classList.toggle('is-expanded', this.expandedSteps.has(id));
+  }
+
+  activityText(m) {
+    const steps = m.steps || [];
+    for (let i = steps.length - 1; i >= 0; i--) {
+      const s = steps[i];
+      if (s.kind === 'tool' && s.status === 'running') {
+        return 'Running ' + s.name + (s.detail ? ' — ' + s.detail.slice(0, 60) : '') + '…';
+      }
+    }
+    const last = steps[steps.length - 1];
+    if (last) {
+      if (last.kind === 'reasoning') return 'Thinking…';
+      if (last.kind === 'tool' && last.status === 'pending') return 'Preparing ' + last.name + '…';
+      if (last.kind === 'tool') return 'Working…';
+    }
+    return 'Working…';
+  }
+
+  renderStep(container, step) {
+    if (!this.expandedSteps) this.expandedSteps = new Set();
+    if (step.kind === 'text') {
+      const body = container.createDiv({ cls: 'oc-body' });
+      try {
+        MarkdownRenderer.render(this.app, step.text, body, '', this);
+      } catch (e) {
+        body.setText(step.text);
+      }
+      return;
+    }
+    if (step.kind === 'reasoning') {
+      if (!step.text) return;
+      const expanded = this.expandedSteps.has(step.id);
+      const el = container.createDiv({ cls: 'oc-step oc-step-reasoning' + (expanded ? ' is-expanded' : '') });
+      const head = el.createDiv({ cls: 'oc-step-head' });
+      this.iconSpan(head.createSpan({ cls: 'oc-step-icon' }), '', 'sparkles');
+      head.createSpan({ cls: 'oc-step-title', text: 'Thinking' });
+      head.createSpan({ cls: 'oc-step-detail', text: step.text.replace(/\s+/g, ' ').trim() });
+      const chev = head.createSpan({ cls: 'oc-step-chevron' });
+      chev.innerHTML = ICONS.chevron;
+      head.addEventListener('click', () => this.toggleStep(step.id, el));
+      el.createDiv({ cls: 'oc-step-body oc-reasoning-body', text: step.text });
+      return;
+    }
+    if (step.kind === 'tool') {
+      const status = step.status || 'pending';
+      const expanded = this.expandedSteps.has(step.id);
+      const expandable = !!(step.output || step.detailFull);
+      const el = container.createDiv({ cls: 'oc-step oc-step-tool' + (expanded ? ' is-expanded' : '') });
+      const head = el.createDiv({ cls: 'oc-step-head' + (expandable ? '' : ' oc-step-static') });
+      this.iconSpan(head.createSpan({ cls: 'oc-step-icon' }), '', this.toolIconFor(step.name));
+      head.createSpan({ cls: 'oc-step-title', text: step.name });
+      if (step.detail) head.createSpan({ cls: 'oc-step-detail', text: step.detail });
+      if (expandable) {
+        const chev = head.createSpan({ cls: 'oc-step-chevron' });
+        chev.innerHTML = ICONS.chevron;
+        head.addEventListener('click', () => this.toggleStep(step.id, el));
+      }
+      const statusEl = head.createSpan({ cls: 'oc-step-status oc-step-status-' + status });
+      if (!expandable) statusEl.style.marginLeft = 'auto';
+      if (status === 'running') statusEl.createSpan({ cls: 'oc-spinner' });
+      else if (status === 'completed') statusEl.innerHTML = ICONS.check;
+      else if (status === 'error') statusEl.innerHTML = ICONS.x;
+      else statusEl.createSpan({ cls: 'oc-step-dot' });
+      if (expandable) {
+        const body = el.createDiv({ cls: 'oc-step-body' });
+        if (step.detailFull && step.detailFull !== step.detail) body.createDiv({ cls: 'oc-step-input', text: step.detailFull });
+        if (step.output) body.createDiv({ cls: 'oc-step-output', text: step.output });
+      }
+    }
+  }
+
   renderMessages() {
     const el = this.messagesEl;
     if (!el) return;
@@ -1299,7 +1495,16 @@ class OpencodeView extends ItemView {
       const msgEl = group.createDiv({ cls: 'oc-msg oc-msg-' + m.role + ' ' + m.role });
       if (m.role === 'user') this.renderChips(msgEl, m.attachments);
       const isLast = idx === this.messages.length - 1;
-      if (m.role === 'assistant' && !m.text && isLast && this.isBusy) {
+      if (m.role === 'assistant' && m.steps && m.steps.length) {
+        if (isLast && this.isBusy) {
+          const act = msgEl.createDiv({ cls: 'oc-activity' });
+          act.createSpan({ cls: 'oc-spinner' });
+          let actText = this.activityText(m);
+          if (this.turnStartedAt) actText += ' · ' + this.formatDuration(Date.now() - this.turnStartedAt);
+          act.createSpan({ cls: 'oc-activity-text', text: actText });
+        }
+        for (const step of m.steps) this.renderStep(msgEl, step);
+      } else if (m.role === 'assistant' && !m.text && isLast && this.isBusy) {
         const typing = msgEl.createDiv({ cls: 'oc-typing' });
         typing.createSpan();
         typing.createSpan();
@@ -1316,7 +1521,7 @@ class OpencodeView extends ItemView {
           body.setText(m.text);
         }
       }
-      if (m.role === 'assistant' && m.text && m.durationMs) {
+      if (m.role === 'assistant' && m.durationMs) {
         const worked = msgEl.createDiv({ cls: 'oc-worked' });
         this.iconSpan(worked.createSpan({ cls: 'oc-worked-icon' }), '', 'grip');
         worked.createSpan({ text: 'Worked for ' + this.formatDuration(m.durationMs) });
