@@ -3,6 +3,18 @@
 All notable changes to this plugin are documented here.
 The version in `package.json`, `manifest.json` and `versions.json` is kept in sync.
 
+## [0.3.0] - 2026-12-09
+
+### Added
+
+- Copy button on assistant replies (clipboard with a fallback for older WebViews).
+- Empty state for new conversations and an animated typing indicator while the agent replies.
+
+### Changed
+
+- Chat panel re-skinned in a Copilot-like layout, reimplemented in vanilla JS/CSS: grouped messages with an assistant avatar header, right-aligned accent user bubbles, a composer card with an accent send button, slim model/history pickers, a header status dot, themed permission cards, and neutral attachment chips.
+- Streaming replies no longer yank the scroll position while you are reading earlier messages; the view stays pinned to the bottom only when already there (or right after sending).
+
 ## [0.2.4] - 2026-11-30
 
 ### Added

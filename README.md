@@ -11,6 +11,7 @@ server with the server's filesystem and tools — your phone or tablet is only a
 - A side-panel chat view that creates and drives a real OpenCode session
 - Streaming-style polling for replies, no websockets required
 - Permission cards when the agent asks to run a tool
+- Copy button on each reply
 - Model picker populated from the server's model list
 - **Link files** — type `@` (or use the Link file button on mobile) to attach a vault
   file as an `@path` reference the agent can read
