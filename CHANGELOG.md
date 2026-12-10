@@ -3,6 +3,12 @@
 All notable changes to this plugin are documented here.
 The version in `package.json`, `manifest.json` and `versions.json` is kept in sync.
 
+## [0.7.2] - 2026-12-10
+
+### Fixed
+
+- Clicking outside the chat history popup now closes it (previously it only closed via the history button or by picking a chat).
+
 ## [0.7.1] - 2026-12-10
 
 ### Fixed
