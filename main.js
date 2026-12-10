@@ -1021,6 +1021,15 @@ class OpencodeView extends ItemView {
     }
   }
 
+  chronological(msgs) {
+    // GET /api/session/{id}/message returns newest-first (descending time.created).
+    // Normalize to oldest-first so rendering and "last assistant" logic are chronological.
+    return (msgs || [])
+      .map((m, i) => ({ m, i, c: (m.time && m.time.created) || 0 }))
+      .sort((a, b) => (a.c !== b.c ? a.c - b.c : b.i - a.i))
+      .map(d => d.m);
+  }
+
   isTerminalFinish(finish) {
     return !!finish && finish !== 'tool-calls';
   }
@@ -1057,7 +1066,7 @@ class OpencodeView extends ItemView {
     this.pollTimer = setInterval(async () => {
       try {
         const r = await this.req('GET', '/api/session/' + this.sessionId + '/message');
-        const msgs = (r && r.data) || [];
+        const msgs = this.chronological((r && r.data) || []);
         // find assistant messages
         const assistants = msgs.filter(m => m.type === 'assistant');
         const lastAssistant = assistants[assistants.length - 1];
@@ -1261,7 +1270,7 @@ class OpencodeView extends ItemView {
     this.setBusy(false);
     try {
       const r = await this.req('GET', '/api/session/' + id + '/message');
-      const msgs = (r && r.data) || [];
+      const msgs = this.chronological((r && r.data) || []);
       for (const m of msgs) {
         if (m.type === 'user') {
           const files = (m.files || []).map(f => ({ path: f.uri, name: f.name || (f.uri || '').split('/').pop() }));
