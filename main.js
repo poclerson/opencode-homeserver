@@ -8,45 +8,88 @@ const ICONS = {
   'arrow-up': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>',
   square: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>',
   file: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>',
+  bot: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>',
+  copy: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  check: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  shield: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
 };
 
 const STYLES = `
-.oc-view { display: flex; flex-direction: column; height: 100%; }
-.oc-header { display: flex; gap: 8px; padding: 6px 10px; align-items: center; border-bottom: 1px solid var(--background-modifier-border); }
-.oc-status { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
-.oc-messages { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
-.oc-msg { padding: 8px 10px; border-radius: 8px; background: var(--background-secondary); }
-.oc-msg.user { background: var(--background-modifier-hover); }
-.oc-msg .oc-role { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; }
-.oc-msg .oc-body { font-size: 13px; line-height: 1.5; }
-.oc-msg .oc-body p { margin: 0 0 6px; }
-.oc-bottom { display: flex; flex-direction: column; gap: 8px; padding: 8px; border-top: 1px solid var(--background-modifier-border); }
+.oc-view { display: flex; flex-direction: column; height: 100%; background: var(--background-primary); }
+.oc-header { display: flex; gap: 8px; padding: 10px 14px; align-items: center; border-bottom: 1px solid var(--background-modifier-border); }
+.oc-title { font-size: 13px; font-weight: 600; color: var(--text-normal); white-space: nowrap; }
+.oc-status-wrap { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.oc-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-faint); flex: 0 0 8px; }
+.oc-status { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oc-messages { flex: 1; overflow-y: auto; padding: 16px 14px 8px; display: flex; flex-direction: column; gap: 18px; }
+.oc-empty { margin: auto; text-align: center; color: var(--text-muted); max-width: 240px; padding: 24px 0; }
+.oc-empty-icon { width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 50%; background: var(--background-modifier-hover); color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
+.oc-empty-icon svg { width: 22px; height: 22px; display: block; }
+.oc-empty-title { font-size: 14px; font-weight: 600; color: var(--text-normal); margin-bottom: 4px; }
+.oc-empty-hint { font-size: 12px; line-height: 1.5; }
+.oc-group { display: flex; flex-direction: column; gap: 6px; }
+.oc-msg-head { display: flex; align-items: center; gap: 7px; min-height: 22px; }
+.oc-avatar { width: 22px; height: 22px; border-radius: 50%; background: var(--background-modifier-hover); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 22px; }
+.oc-avatar svg { width: 13px; height: 13px; display: block; }
+.oc-role { font-size: 12px; font-weight: 600; color: var(--text-normal); }
+.oc-msg { padding: 2px 0 0; }
+.oc-msg.user { align-self: flex-end; max-width: 88%; background: var(--interactive-accent); color: var(--text-on-accent); padding: 8px 12px; border-radius: 16px 16px 4px 16px; }
+.oc-msg .oc-body { font-size: 14px; line-height: 1.6; color: var(--text-normal); overflow-wrap: anywhere; }
+.oc-msg.user .oc-body { color: inherit; }
+.oc-msg .oc-body p { margin: 0 0 8px; }
+.oc-msg .oc-body p:last-child { margin-bottom: 0; }
+.oc-msg .oc-body pre { overflow-x: auto; }
+.oc-msg .oc-body > *:last-child { margin-bottom: 0; }
+.oc-msg-actions { display: flex; align-items: center; margin-top: 2px; }
+.oc-copy-btn { width: 28px; height: 28px; border: none; border-radius: 6px; background: transparent; color: var(--text-faint); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; margin: 0; flex: 0 0 28px; box-shadow: none; }
+.oc-copy-btn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+.oc-copy-btn svg { width: 14px; height: 14px; display: block; }
+.oc-typing { display: inline-flex; gap: 4px; align-items: center; padding: 8px 0 2px; }
+.oc-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--text-faint); animation: oc-blink 1.2s infinite; }
+.oc-typing span:nth-child(2) { animation-delay: 0.15s; }
+.oc-typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes oc-blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .oc-typing span { animation: none; } }
+.oc-bottom { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
 .oc-pickers { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap !important; width: 100%; }
-.oc-pickers select { flex: 1 1 0; min-width: 0; font-size: 12px; }
+.oc-pickers select { flex: 1 1 0; min-width: 0; font-size: 12px; font-weight: 500; color: var(--text-muted); background: transparent; border: none; box-shadow: none; padding: 4px 2px; }
+.oc-pickers select:hover { color: var(--text-normal); }
 .oc-history { max-width: none; }
-.oc-input-area { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-.oc-view .oc-input-area textarea { width: 100%; resize: none; font-size: 14px; padding: 10px 12px; line-height: 1.4; box-sizing: border-box; }
-.oc-actions { display: flex; gap: 6px; align-items: center; width: 100%; }
+.oc-input-area { display: flex; flex-direction: column; gap: 2px; width: 100%; border: 1px solid var(--background-modifier-border); border-radius: 16px; background: var(--background-primary); padding: 6px 6px 4px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06); box-sizing: border-box; }
+.oc-input-area:focus-within { border-color: var(--text-faint); }
+.oc-view .oc-input-area textarea { width: 100%; resize: none; font-size: 14px; padding: 8px 10px; line-height: 1.45; box-sizing: border-box; border: none; background: transparent; box-shadow: none; color: var(--text-normal); }
+.oc-view .oc-input-area textarea:focus { outline: none; box-shadow: none; }
+.oc-actions { display: flex; gap: 4px; align-items: center; width: 100%; padding: 0 2px; box-sizing: border-box; }
 .oc-actions .oc-send { margin-left: auto; }
-.oc-attachments { display: flex; flex-wrap: wrap; gap: 6px; }
-.oc-msg .oc-attachments { margin-bottom: 6px; }
-.oc-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 10px; background: #dbeafe; color: #1e3a8a; font-size: 12px; font-weight: 600; line-height: 1.5; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oc-attachments { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 6px 0; }
+.oc-msg .oc-attachments { padding: 0 0 6px; margin-bottom: 0; }
+.oc-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--background-modifier-border); background: var(--background-modifier-hover); color: var(--text-accent); font-size: 12px; font-weight: 500; line-height: 1.5; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oc-msg.user .oc-chip { background: rgba(255, 255, 255, 0.18); border-color: transparent; color: inherit; }
 .oc-chip-x { cursor: pointer; opacity: 0.55; font-weight: 700; }
 .oc-chip-x:hover { opacity: 1; }
-.oc-mention-popup { display: none; border: 1px solid var(--background-modifier-border); border-radius: 8px; background: var(--background-primary); max-height: 280px; overflow-y: auto; padding: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
-.oc-mention-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 12px; line-height: 1.4; }
+.oc-mention-popup { display: none; border: 1px solid var(--background-modifier-border); border-radius: 12px; background: var(--background-primary); max-height: 280px; overflow-y: auto; padding: 6px; margin-bottom: 4px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); }
+.oc-mention-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 12px; line-height: 1.4; }
 .oc-mention-item.is-selected { background: var(--background-modifier-hover); }
 .oc-mention-icon { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex: 0 0 16px; color: var(--text-muted); }
 .oc-mention-icon svg { width: 16px; height: 16px; display: block; }
 .oc-mention-name { color: var(--text-normal); font-weight: 600; white-space: nowrap; }
 .oc-mention-path { color: var(--text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.oc-view .oc-icon-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%; border: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; background: var(--background-modifier-hover); color: var(--text-normal); padding: 0; margin: 0; flex: 0 0 44px; overflow: hidden; box-sizing: border-box; }
-.oc-view .oc-icon-btn:hover { background: var(--background-modifier-border); }
+.oc-view .oc-icon-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%; border: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; background: transparent; color: var(--text-normal); padding: 0; margin: 0; flex: 0 0 44px; overflow: hidden; box-sizing: border-box; box-shadow: none; }
+.oc-view .oc-icon-btn:hover { background: var(--background-modifier-hover) !important; }
 .oc-view .oc-icon-btn svg { width: 20px; height: 20px; display: block; color: currentColor; }
-.oc-view .oc-icon-btn.oc-stop { border-radius: 8px; background: var(--text-error); color: white; }
-.oc-view .oc-icon-btn.oc-stop:hover { opacity: 0.9; }
-.oc-perm { background: var(--background-modifier-error); padding: 8px; border-radius: 6px; margin-top: 6px; }
-.oc-perm button { margin-right: 6px; }
+.oc-view .oc-icon-btn.oc-send { background: var(--interactive-accent) !important; color: var(--text-on-accent) !important; }
+.oc-view .oc-icon-btn.oc-send:hover { background: var(--interactive-accent) !important; opacity: 0.88; }
+.oc-view .oc-icon-btn.oc-stop { border-radius: 12px; background: var(--text-error) !important; color: white !important; }
+.oc-view .oc-icon-btn.oc-stop:hover { opacity: 0.9; background: var(--text-error) !important; }
+.oc-perms { display: flex; flex-direction: column; gap: 8px; }
+.oc-perms:empty { display: none; }
+.oc-perm-wrap { padding: 8px 12px 0; }
+.oc-perm { background: var(--background-modifier-error); border: 1px solid var(--background-modifier-border); border-radius: 12px; padding: 10px 12px; }
+.oc-perm-head { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--text-normal); margin-bottom: 4px; }
+.oc-perm-icon { display: inline-flex; color: var(--text-error); flex: 0 0 auto; }
+.oc-perm-icon svg { width: 15px; height: 15px; display: block; }
+.oc-perm-detail { font-size: 12px; line-height: 1.5; color: var(--text-muted); overflow-wrap: anywhere; margin-bottom: 8px; }
+.oc-perm-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 body.is-mobile .oc-input-area textarea,
 body.is-mobile .oc-pickers select { font-size: 16px; }
 `;
@@ -133,19 +176,17 @@ class OpencodeView extends ItemView {
 
     // status
     const header = root.createDiv({ cls: 'oc-header' });
-    this.statusEl = header.createSpan({ cls: 'oc-status', text: 'connecting...' });
+    header.createSpan({ cls: 'oc-title', text: 'OpenCode' });
+    const statusWrap = header.createSpan({ cls: 'oc-status-wrap' });
+    this.statusDotEl = statusWrap.createSpan({ cls: 'oc-status-dot' });
+    this.statusEl = statusWrap.createSpan({ cls: 'oc-status', text: 'connecting...' });
 
     // messages
     this.messagesEl = root.createDiv({ cls: 'oc-messages' });
-    this.permEl = root.createDiv({ cls: 'oc-perms' });
+    this.permEl = root.createDiv({ cls: 'oc-perms oc-perm-wrap' });
 
     // bottom controls
     const bottom = root.createDiv({ cls: 'oc-bottom' });
-    bottom.style.display = 'flex';
-    bottom.style.flexDirection = 'column';
-    bottom.style.gap = '8px';
-    bottom.style.padding = '8px';
-    bottom.style.borderTop = '1px solid var(--background-modifier-border)';
     const pickers = bottom.createDiv({ cls: 'oc-pickers' });
     pickers.style.display = 'flex';
     pickers.style.gap = '6px';
@@ -167,7 +208,7 @@ class OpencodeView extends ItemView {
     this.historySelect.addEventListener('change', () => this.switchSession(this.historySelect.value));
 
     // input
-    const inputArea = bottom.createDiv({ cls: 'oc-input-area' });
+    const inputArea = bottom.createDiv({ cls: 'oc-input-area oc-composer' });
     inputArea.style.display = 'flex';
     inputArea.style.flexDirection = 'column';
     inputArea.style.gap = '8px';
@@ -229,6 +270,8 @@ class OpencodeView extends ItemView {
     this.sendBtn = actions.createEl('button', { cls: 'oc-icon-btn oc-send', attr: { title: 'Send', 'aria-label': 'Send' } });
     this.styleIconButton(this.sendBtn);
     this.sendBtn.style.marginLeft = 'auto';
+    this.sendBtn.style.background = 'var(--interactive-accent)';
+    this.sendBtn.style.color = 'var(--text-on-accent)';
     this.applyIcon(this.sendBtn, 'arrow-up', 'Send');
     this.sendBtn.addEventListener('click', () => { if (this.isBusy) this.stop(); else this.send(); });
 
@@ -270,9 +313,11 @@ class OpencodeView extends ItemView {
       const r = await this.req('GET', '/api/project');
       this.statusEl.setText('connected');
       this.statusEl.style.color = 'var(--text-success)';
+      if (this.statusDotEl) this.statusDotEl.style.background = 'var(--text-success)';
     } catch (e) {
       this.statusEl.setText('error: ' + e.message);
       this.statusEl.style.color = 'var(--text-error)';
+      if (this.statusDotEl) this.statusDotEl.style.background = 'var(--text-error)';
     }
   }
 
@@ -526,6 +571,7 @@ class OpencodeView extends ItemView {
 
     this.messages.push({ role: 'user', text, attachments });
     this.messages.push({ role: 'assistant', text: '' });
+    this.forceScroll = true;
     this.renderMessages();
     this.inputEl.value = '';
     this.attachments = [];
@@ -597,10 +643,15 @@ class OpencodeView extends ItemView {
   showPermission(pr) {
     const container = this.permEl;
     const el = container.createDiv({ cls: 'oc-perm' });
-    el.createDiv({ text: 'Permission: ' + pr.action + ' — ' + (pr.resources || []).join(', ') });
-    const allow = el.createEl('button', { text: 'Allow once' });
-    const always = el.createEl('button', { text: 'Always' });
-    const reject = el.createEl('button', { text: 'Reject' });
+    const head = el.createDiv({ cls: 'oc-perm-head' });
+    const icon = head.createSpan({ cls: 'oc-perm-icon' });
+    icon.innerHTML = ICONS.shield;
+    head.createSpan({ text: 'Permission requested' });
+    el.createDiv({ cls: 'oc-perm-detail', text: pr.action + ' — ' + (pr.resources || []).join(', ') });
+    const actions = el.createDiv({ cls: 'oc-perm-actions' });
+    const allow = actions.createEl('button', { cls: 'mod-cta', text: 'Allow once' });
+    const always = actions.createEl('button', { text: 'Always' });
+    const reject = actions.createEl('button', { text: 'Reject' });
     allow.addEventListener('click', () => this.replyPerm(pr.id, 'once', el));
     always.addEventListener('click', () => this.replyPerm(pr.id, 'always', el));
     reject.addEventListener('click', () => this.replyPerm(pr.id, 'reject', el));
@@ -632,7 +683,7 @@ class OpencodeView extends ItemView {
     btn.style.boxSizing = 'border-box';
     btn.style.overflow = 'hidden';
     btn.style.border = 'none';
-    btn.style.background = 'var(--background-modifier-hover)';
+    btn.style.background = 'transparent';
     btn.style.color = 'var(--text-normal)';
   }
 
@@ -676,8 +727,8 @@ class OpencodeView extends ItemView {
       this.sendBtn.removeClass('oc-stop');
       this.sendBtn.addClass('oc-send');
       this.sendBtn.style.borderRadius = '50%';
-      this.sendBtn.style.background = 'var(--background-modifier-hover)';
-      this.sendBtn.style.color = 'var(--text-normal)';
+      this.sendBtn.style.background = 'var(--interactive-accent)';
+      this.sendBtn.style.color = 'var(--text-on-accent)';
       this.applyIcon(this.sendBtn, 'arrow-up', 'Send');
       this.sendBtn.setAttribute('title', 'Send');
       this.sendBtn.setAttribute('aria-label', 'Send');
@@ -718,6 +769,7 @@ class OpencodeView extends ItemView {
 
   async switchSession(id) {
     if (!id || id === this.sessionId) return;
+    this.forceScroll = true;
     if (this.pollTimer) { clearInterval(this.pollTimer); this.pollTimer = null; }
     this.sessionId = id;
     this.messages = [];
@@ -752,25 +804,96 @@ class OpencodeView extends ItemView {
     if (this.historySelect) this.historySelect.value = this.sessionId;
   }
 
-  renderMessages() {
-    const el = this.messagesEl;
-    el.empty();
-    for (const m of this.messages) {
-      const msgEl = el.createDiv({ cls: 'oc-msg ' + m.role });
-      msgEl.createDiv({ cls: 'oc-role', text: m.role });
-      if (m.role === 'user') this.renderChips(msgEl, m.attachments);
-      const body = msgEl.createDiv({ cls: 'oc-body' });
-      if (m.role === 'assistant' && m.text) {
-        try {
-          MarkdownRenderer.render(this.app, m.text, body, '', this);
-        } catch (e) {
-          body.setText(m.text);
-        }
-      } else {
-        body.setText(m.text);
+  iconSpan(container, cls, name) {
+    const span = container.createSpan({ cls });
+    span.innerHTML = ICONS[name] || '';
+    return span;
+  }
+
+  async copyText(text, btn) {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (e) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        ta.remove();
+      } catch (e2) {
+        ok = false;
       }
     }
-    el.scrollTop = el.scrollHeight;
+    if (!ok) {
+      new Notice('OpenCode: could not copy');
+      return;
+    }
+    new Notice('OpenCode: copied');
+    if (btn) {
+      btn.innerHTML = ICONS.check;
+      window.setTimeout(() => { btn.innerHTML = ICONS.copy; }, 1200);
+    }
+  }
+
+  renderMessages() {
+    const el = this.messagesEl;
+    if (!el) return;
+    const prevTop = el.scrollTop || 0;
+    const pinned = this.forceScroll || (el.scrollHeight - el.scrollTop - el.clientHeight < 80);
+    this.forceScroll = false;
+    el.empty();
+    if (!this.messages.length) {
+      const empty = el.createDiv({ cls: 'oc-empty' });
+      this.iconSpan(empty.createDiv({ cls: 'oc-empty-icon' }), '', 'bot');
+      empty.createDiv({ cls: 'oc-empty-title', text: 'New conversation' });
+      empty.createDiv({ cls: 'oc-empty-hint', text: 'Message the agent — type @ to link a vault file.' });
+      return;
+    }
+    let group = null;
+    let prevRole = null;
+    this.messages.forEach((m, idx) => {
+      if (m.role !== prevRole) {
+        group = el.createDiv({ cls: 'oc-group oc-group-' + m.role });
+        if (m.role === 'assistant') {
+          const head = group.createDiv({ cls: 'oc-msg-head' });
+          this.iconSpan(head.createSpan({ cls: 'oc-avatar' }), '', 'bot');
+          head.createSpan({ cls: 'oc-role', text: 'OpenCode' });
+        }
+        prevRole = m.role;
+      }
+      const msgEl = group.createDiv({ cls: 'oc-msg oc-msg-' + m.role + ' ' + m.role });
+      if (m.role === 'user') this.renderChips(msgEl, m.attachments);
+      const isLast = idx === this.messages.length - 1;
+      if (m.role === 'assistant' && !m.text && isLast) {
+        const typing = msgEl.createDiv({ cls: 'oc-typing' });
+        typing.createSpan();
+        typing.createSpan();
+        typing.createSpan();
+      } else if (m.role === 'assistant' || m.text) {
+        const body = msgEl.createDiv({ cls: 'oc-body' });
+        if (m.role === 'assistant' && m.text) {
+          try {
+            MarkdownRenderer.render(this.app, m.text, body, '', this);
+          } catch (e) {
+            body.setText(m.text);
+          }
+        } else {
+          body.setText(m.text);
+        }
+      }
+      if (m.role === 'assistant' && m.text) {
+        const actions = msgEl.createDiv({ cls: 'oc-msg-actions' });
+        const copyBtn = actions.createEl('button', { cls: 'oc-copy-btn', attr: { title: 'Copy reply', 'aria-label': 'Copy reply' } });
+        copyBtn.innerHTML = ICONS.copy;
+        copyBtn.addEventListener('click', () => this.copyText(m.text, copyBtn));
+      }
+    });
+    el.scrollTop = pinned ? el.scrollHeight : prevTop;
   }
 }
 
