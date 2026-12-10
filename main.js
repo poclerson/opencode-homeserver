@@ -59,6 +59,8 @@ const STYLES = `
 .oc-tool-btn svg { width: 17px; height: 17px; display: block; }
 .oc-model-select { flex: 0 1 170px; min-width: 0; max-width: 52%; font-size: 13px; font-weight: 500; color: var(--text-muted); background: transparent; border: none; box-shadow: none; padding: 6px 4px; border-radius: 999px; }
 .oc-model-select:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+.oc-strength-select { flex-basis: 104px; max-width: 36%; }
+.oc-model-select:disabled { opacity: 0.55; }
 .oc-input-area { display: flex; flex-direction: column; gap: 2px; width: 100%; border: 1px solid var(--background-modifier-border); border-radius: 16px; background: var(--background-primary); padding: 6px 6px 4px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06); box-sizing: border-box; }
 .oc-input-area:focus-within { border-color: var(--text-faint); }
 .oc-view .oc-input-area textarea { width: 100%; resize: none; font-size: 14px; padding: 8px 10px; line-height: 1.45; box-sizing: border-box; border: none; background: transparent; box-shadow: none; color: var(--text-normal); }
@@ -105,6 +107,7 @@ const DEFAULTS = {
   password: '',
   directory: '/home/po/vaults/cegep',
   model: '',
+  strength: '',
   customCommands: '',
 };
 
@@ -174,6 +177,8 @@ class OpencodeView extends ItemView {
     this.commandAt = 0;
     this.commandQuery = '';
     this.serverCommands = [];
+    this.serverSkills = [];
+    this.defaultModel = null;
     this.sessions = [];
     this.turnStartedAt = null;
     this.forceScroll = false;
@@ -279,6 +284,11 @@ class OpencodeView extends ItemView {
     this.modelSelect.createEl('option', { value: '', text: 'default model' });
     this.modelSelect.addEventListener('change', () => this.changeModel());
 
+    this.strengthSelect = actions.createEl('select', { cls: 'oc-model-select oc-strength-select', attr: { title: 'Strength (reasoning effort)', 'aria-label': 'Strength (reasoning effort)' } });
+    this.strengthSelect.createEl('option', { value: '', text: 'default' });
+    this.strengthSelect.disabled = true;
+    this.strengthSelect.addEventListener('change', () => this.changeStrength());
+
     this.sendBtn = actions.createEl('button', { cls: 'oc-icon-btn oc-send', attr: { title: 'Send', 'aria-label': 'Send' } });
     this.styleIconButton(this.sendBtn);
     this.sendBtn.style.marginLeft = 'auto';
@@ -287,6 +297,7 @@ class OpencodeView extends ItemView {
 
     await this.refreshModels();
     await this.refreshCommands();
+    await this.refreshSkills();
     await this.testConnection();
     await this.newSession();
     await this.refreshSessions();
@@ -343,8 +354,61 @@ class OpencodeView extends ItemView {
         opt.title = m.providerID + '/' + m.id;
       }
       if (this.plugin.settings.model) this.modelSelect.value = this.plugin.settings.model;
+      try {
+        const dir = encodeURIComponent(this.plugin.settings.directory || '');
+        const d = await this.req('GET', '/api/model/default?location%5Bdirectory%5D=' + dir);
+        this.defaultModel = (d && d.data) || null;
+      } catch (e) {
+        this.defaultModel = null;
+      }
+      this.refreshStrengthPicker();
     } catch (e) {
       new Notice('OpenCode: could not load models: ' + e.message);
+    }
+  }
+
+  selectedModelEntry() {
+    const val = (this.modelSelect && this.modelSelect.value) || '';
+    let providerID = '';
+    let id = '';
+    if (val) {
+      const parts = val.split('/');
+      providerID = parts[0];
+      id = parts.slice(1).join('/');
+    } else if (this.defaultModel) {
+      providerID = this.defaultModel.providerID || '';
+      id = this.defaultModel.modelID || this.defaultModel.id || '';
+    }
+    return (this.models || []).find(m => m.providerID === providerID && m.id === id) || null;
+  }
+
+  refreshStrengthPicker() {
+    if (!this.strengthSelect) return;
+    const entry = this.selectedModelEntry();
+    const variants = (entry && Array.isArray(entry.variants)) ? entry.variants : [];
+    const current = this.plugin.settings.strength || '';
+    const keep = variants.some(v => v.id === current);
+    if (!keep && current && this.plugin.settings) this.plugin.settings.strength = '';
+    this.strengthSelect.empty();
+    const def = this.strengthSelect.createEl('option', { value: '', text: variants.length ? 'default' : '—' });
+    this.strengthSelect.disabled = !variants.length;
+    for (const v of variants) {
+      this.strengthSelect.createEl('option', { value: v.id, text: v.id });
+    }
+    this.strengthSelect.value = keep ? current : '';
+  }
+
+  async changeStrength() {
+    if (!this.strengthSelect || !this.modelSelect) return;
+    this.plugin.settings.strength = this.strengthSelect.value || '';
+    await this.plugin.saveSettings();
+    if (!this.sessionId || !this.modelSelect.value) return;
+    const [providerID, ...rest] = this.modelSelect.value.split('/');
+    const id = rest.join('/');
+    try {
+      await this.req('POST', '/api/session/' + this.sessionId + '/model', { model: { providerID, id, variant: this.plugin.settings.strength || undefined } });
+    } catch (e) {
+      new Notice('OpenCode: ' + e.message);
     }
   }
 
@@ -367,8 +431,13 @@ class OpencodeView extends ItemView {
         const providerID = parts[0];
         const modelId = parts.slice(1).join('/');
         if (providerID && modelId) {
+          const entry = (this.models || []).find(m => m.providerID === providerID && m.id === modelId);
+          if (entry && Array.isArray(entry.variants) && this.plugin.settings.strength && !entry.variants.some(v => v.id === this.plugin.settings.strength)) {
+            this.plugin.settings.strength = '';
+          }
+          if (this.refreshStrengthPicker) this.refreshStrengthPicker();
           try {
-            await this.req('POST', '/api/session/' + this.sessionId + '/model', { model: { providerID, id: modelId } });
+            await this.req('POST', '/api/session/' + this.sessionId + '/model', { model: { providerID, id: modelId, variant: this.plugin.settings.strength || undefined } });
           } catch (e) {
             new Notice('OpenCode: could not set model: ' + e.message);
           }
@@ -395,6 +464,20 @@ class OpencodeView extends ItemView {
     }
   }
 
+  async refreshSkills() {
+    try {
+      const dir = encodeURIComponent(this.plugin.settings.directory || '');
+      const r = await this.req('GET', '/api/skill?location%5Bdirectory%5D=' + dir);
+      this.serverSkills = ((r && r.data) || []).map(s => ({
+        id: s.id,
+        name: String(s.name || s.id || ''),
+        description: s.description || '',
+      })).filter(s => s.name);
+    } catch (e) {
+      this.serverSkills = [];
+    }
+  }
+
   parseCustomCommands() {
     const out = [];
     const raw = (this.plugin.settings && this.plugin.settings.customCommands) || '';
@@ -417,6 +500,7 @@ class OpencodeView extends ItemView {
     add({ name: 'new', desc: 'Start a new chat', kind: 'action', action: 'new' });
     add({ name: 'stop', desc: 'Stop the current reply', kind: 'action', action: 'stop' });
     for (const c of this.parseCustomCommands()) add({ name: c.name, desc: 'Custom command', kind: 'prompt', template: c.template });
+    for (const s of this.serverSkills || []) add({ name: String(s.name).toLowerCase(), desc: s.description || 'Skill', kind: 'skill', skillId: s.id });
     for (const c of this.serverCommands || []) add({ name: String(c.name).toLowerCase(), desc: c.description || 'Server command', kind: 'server' });
     let list = [...byName.values()];
     if (q) {
@@ -511,7 +595,7 @@ class OpencodeView extends ItemView {
       this.inputEl.focus();
       return;
     }
-    // server command: complete "/name " and dispatch on send
+    // server command / skill: complete "/name " and dispatch on send
     this.inputEl.value = value.slice(0, at) + '/' + cmd.name + ' ' + value.slice(pos);
     const caret = at + cmd.name.length + 2;
     this.inputEl.setSelectionRange(caret, caret);
@@ -534,6 +618,32 @@ class OpencodeView extends ItemView {
     this.setBusy(true);
     try {
       await this.req('POST', '/api/session/' + this.sessionId + '/command', { name, text: args || '' });
+      this.startPolling();
+    } catch (e) {
+      this.messages[this.messages.length - 1].text = 'Error: ' + e.message;
+      this.isBusy = false;
+      this.setBusy(false);
+      this.renderMessages();
+    }
+  }
+
+  async runSkillPrompt(skill, args, attachments, displayText) {
+    if (!this.sessionId) await this.newSession(false);
+    if (!this.sessionId) return;
+    const refs = (attachments || []).map(a => '@' + a.path).join('\n');
+    const promptText = refs ? refs + (args ? '\n\n' + args : '') : (args || '');
+    this.messages.push({ role: 'user', text: displayText, attachments: attachments || [] });
+    this.messages.push({ role: 'assistant', text: '' });
+    this.forceScroll = true;
+    this.isBusy = true;
+    this.turnStartedAt = Date.now();
+    this.renderMessages();
+    this.inputEl.value = '';
+    this.attachments = [];
+    this.renderAttachments();
+    this.setBusy(true);
+    try {
+      await this.req('POST', '/api/session/' + this.sessionId + '/prompt', { text: promptText, skills: [{ id: skill.id }] });
       this.startPolling();
     } catch (e) {
       this.messages[this.messages.length - 1].text = 'Error: ' + e.message;
@@ -592,8 +702,14 @@ class OpencodeView extends ItemView {
     if (!val) return;
     const [providerID, ...rest] = val.split('/');
     const id = rest.join('/');
+    const entry = (this.models || []).find(m => m.providerID === providerID && m.id === id);
+    const variants = (entry && Array.isArray(entry.variants)) ? entry.variants : [];
+    if (this.plugin.settings.strength && !variants.some(v => v.id === this.plugin.settings.strength)) {
+      this.plugin.settings.strength = '';
+    }
+    this.refreshStrengthPicker();
     try {
-      await this.req('POST', '/api/session/' + this.sessionId + '/model', { model: { providerID, id } });
+      await this.req('POST', '/api/session/' + this.sessionId + '/model', { model: { providerID, id, variant: this.plugin.settings.strength || undefined } });
       this.plugin.settings.model = val;
       await this.plugin.saveSettings();
     } catch (e) {
@@ -825,10 +941,14 @@ class OpencodeView extends ItemView {
         return;
       }
       const custom = this.parseCustomCommands().find(c => c.name === name);
+      const skill = !custom ? (this.serverSkills || []).find(s => String(s.name).toLowerCase() === name) : null;
       if (custom && !attachments.length) {
         text = custom.template.includes('{text}')
           ? custom.template.split('{text}').join(args)
           : custom.template + (args ? ' ' + args : '');
+      } else if (skill) {
+        await this.runSkillPrompt(skill, args, attachments, text);
+        return;
       } else if (!custom && (this.serverCommands || []).some(c => String(c.name).toLowerCase() === name)) {
         await this.runServerCommand(name, args, attachments, text);
         return;

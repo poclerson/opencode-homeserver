@@ -39,6 +39,8 @@
 .oc-tool-btn svg { width: 17px; height: 17px; display: block; }
 .oc-model-select { flex: 0 1 170px; min-width: 0; max-width: 52%; font-size: 13px; font-weight: 500; color: var(--text-muted); background: transparent; border: none; box-shadow: none; padding: 6px 4px; border-radius: 999px; }
 .oc-model-select:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+.oc-strength-select { flex-basis: 104px; max-width: 36%; }
+.oc-model-select:disabled { opacity: 0.55; }
 .oc-input-area { display: flex; flex-direction: column; gap: 2px; width: 100%; border: 1px solid var(--background-modifier-border); border-radius: 16px; background: var(--background-primary); padding: 6px 6px 4px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06); box-sizing: border-box; }
 .oc-input-area:focus-within { border-color: var(--text-faint); }
 .oc-view .oc-input-area textarea { width: 100%; resize: none; font-size: 14px; padding: 8px 10px; line-height: 1.45; box-sizing: border-box; border: none; background: transparent; box-shadow: none; color: var(--text-normal); }
