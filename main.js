@@ -25,6 +25,9 @@ const STYLES = `
 .oc-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-faint); flex: 0 0 8px; }
 .oc-status { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .oc-messages { flex: 1; overflow-y: auto; padding: 18px 16px 10px; display: flex; flex-direction: column; gap: 22px; }
+.oc-messages, .oc-msg, .oc-body, .oc-worked, .oc-perm-detail { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+.oc-view button, .oc-view select, .oc-view .oc-chip-x { -webkit-user-select: none; user-select: none; }
+.oc-messages ::selection { background: var(--text-selection, rgba(125, 165, 255, 0.35)); }
 .oc-empty { margin: auto; text-align: center; color: var(--text-muted); max-width: 240px; padding: 24px 0; }
 .oc-empty-icon { width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 50%; background: var(--background-modifier-hover); color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
 .oc-empty-icon svg { width: 22px; height: 22px; display: block; }
