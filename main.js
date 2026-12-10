@@ -154,6 +154,20 @@ function joinUrl(base, path) {
   return b + p;
 }
 
+function parseCustomCommandsText(raw) {
+  const out = [];
+  for (const line of String(raw || '').split('\n')) {
+    const t = line.trim();
+    if (!t || t.startsWith('#')) continue;
+    const eq = t.indexOf('=');
+    if (eq < 1) continue;
+    const name = t.slice(0, eq).trim().replace(/^\//, '').toLowerCase();
+    const template = t.slice(eq + 1).trim();
+    if (name && template && !/\s/.test(name)) out.push({ name, template });
+  }
+  return out;
+}
+
 class OpencodePlugin extends Plugin {
   async onload() {
     await this.loadSettings();
@@ -161,6 +175,56 @@ class OpencodePlugin extends Plugin {
     this.registerView(VIEW_TYPE, (leaf) => new OpencodeView(leaf, this));
     this.addRibbonIcon('bot', 'OpenCode', () => this.activateView());
     this.addCommand({ id: 'open-opencode', name: 'Open OpenCode (homeserver)', callback: () => this.activateView() });
+    this.addCommand({ id: 'new-opencode-chat', name: 'OpenCode: New chat', callback: async () => {
+      const view = await this.openView();
+      if (view) await view.newSession();
+    } });
+    this.addCommand({ id: 'stop-opencode-reply', name: 'OpenCode: Stop reply', callback: () => {
+      const view = this.getViewIfOpen();
+      if (view && view.isBusy) view.stop();
+      else new Notice('OpenCode: nothing to stop');
+    } });
+    this.addCommand({ id: 'ask-about-selection', name: 'OpenCode: Ask about selection', callback: async () => {
+      const selection = this.activeEditorSelection();
+      const view = await this.openView();
+      if (!view) return;
+      if (selection) {
+        const cur = view.inputEl.value || '';
+        view.inputEl.value = cur ? cur.replace(/\s+$/, '') + '\n' + selection : selection;
+        view.updateSendState();
+      } else {
+        new Notice('OpenCode: no text selected');
+      }
+      view.inputEl.focus();
+    } });
+    this.addCommand({ id: 'attach-active-note', name: 'OpenCode: Attach active note', callback: async () => {
+      const file = this.app.workspace.getActiveFile();
+      const view = await this.openView();
+      if (!view) return;
+      if (file) view.addAttachment(file);
+      else new Notice('OpenCode: no active note');
+      view.inputEl.focus();
+    } });
+    this.addCommand({ id: 'open-opencode-history', name: 'OpenCode: Chat history', callback: async () => {
+      const view = await this.openView();
+      if (view && view.sessionsEl && view.sessionsEl.style.display === 'none') view.renderSessions();
+    } });
+    this.addCommand({ id: 'copy-last-opencode-reply', name: 'OpenCode: Copy last reply', callback: async () => {
+      const view = this.getViewIfOpen();
+      const msg = view && [...view.messages].reverse().find(m => m.role === 'assistant' && m.text);
+      if (msg) await view.copyText(msg.text, null);
+      else new Notice('OpenCode: no reply to copy');
+    } });
+    for (const c of parseCustomCommandsText(this.settings.customCommands)) {
+      this.addCommand({ id: 'custom-' + c.name, name: 'OpenCode: /' + c.name, callback: async () => {
+        const selection = this.activeEditorSelection();
+        const view = await this.openView();
+        if (!view) return;
+        view.inputEl.value = c.template.includes('{text}') ? c.template.split('{text}').join(selection) : c.template;
+        view.updateSendState();
+        view.inputEl.focus();
+      } });
+    }
     this.addSettingTab(new OpencodeSettingTab(this.app, this));
   }
 
@@ -191,6 +255,26 @@ class OpencodePlugin extends Plugin {
       await leaf.setViewState({ type: VIEW_TYPE, active: true });
     }
     workspace.revealLeaf(leaf);
+  }
+
+  async openView() {
+    await this.activateView();
+    const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE);
+    return leaves && leaves[0] ? leaves[0].view : null;
+  }
+
+  getViewIfOpen() {
+    const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE);
+    return leaves && leaves[0] ? leaves[0].view : null;
+  }
+
+  activeEditorSelection() {
+    try {
+      const leaf = this.app.workspace.activeLeaf;
+      const editor = leaf && leaf.view && leaf.view.editor;
+      if (editor && editor.getSelection) return editor.getSelection() || '';
+    } catch (e) { /* ignore */ }
+    return '';
   }
 }
 
@@ -517,18 +601,7 @@ class OpencodeView extends ItemView {
   }
 
   parseCustomCommands() {
-    const out = [];
-    const raw = (this.plugin.settings && this.plugin.settings.customCommands) || '';
-    for (const line of String(raw).split('\n')) {
-      const t = line.trim();
-      if (!t || t.startsWith('#')) continue;
-      const eq = t.indexOf('=');
-      if (eq < 1) continue;
-      const name = t.slice(0, eq).trim().replace(/^\//, '').toLowerCase();
-      const template = t.slice(eq + 1).trim();
-      if (name && template && !/\s/.test(name)) out.push({ name, template });
-    }
-    return out;
+    return parseCustomCommandsText(this.plugin.settings && this.plugin.settings.customCommands);
   }
 
   slashCommands(query) {
