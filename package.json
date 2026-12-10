@@ -1,6 +1,6 @@
 {
   "name": "opencode-homeserver",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Obsidian plugin for chatting with an OpenCode server, including on iOS/iPadOS.",
   "main": "main.js",
   "private": true,

@@ -3,6 +3,21 @@
 All notable changes to this plugin are documented here.
 The version in `package.json`, `manifest.json` and `versions.json` is kept in sync.
 
+## [0.4.0] - 2026-12-09
+
+### Added
+
+- Slash commands: typing `/` opens a popup (arrow keys + Tab/Enter to pick, Esc to close) listing `/new` and `/stop`, your custom commands, and the server's own commands (`GET /api/command`, dispatched via `POST /api/session/{id}/command`).
+- Custom slash commands in Settings — one per line as `name = prompt`, with `{text}` replaced by whatever follows the command; selecting one expands the template in the composer.
+- Chat history becomes a popup opened from the history icon above the composer (replacing the history dropdown).
+- "Worked for …" line under replies, timed from send to completion (or from the server's message timestamps in history).
+- Composer placeholder now reads "Ask anything · @ to add context · / for commands", and the Send button only lights up when there is text or an attachment.
+
+### Changed
+
+- Chat layout now follows Copilot's: full-width bordered user bubbles, plain assistant text with no avatar/label, right-aligned message actions, model picker as a pill inside the composer footer, and New/history as small ghost icons above the composer.
+- Enter sends the message; Shift+Enter inserts a newline (Cmd/Ctrl+Enter still works). Enter still selects a highlighted `@` mention or `/` command while its popup is open.
+
 ## [0.3.1] - 2026-12-09
 
 ### Fixed

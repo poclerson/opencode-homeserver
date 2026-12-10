@@ -12,6 +12,8 @@ server with the server's filesystem and tools — your phone or tablet is only a
 - Streaming-style polling for replies, no websockets required
 - Permission cards when the agent asks to run a tool
 - Copy button on each reply
+- **Slash commands** — type `/` for `/new`, `/stop`, your custom commands (Settings), and the server's own commands
+- Enter sends, Shift+Enter inserts a newline
 - Model picker populated from the server's model list
 - **Link files** — type `@` (or use the Link file button on mobile) to attach a vault
   file as an `@path` reference the agent can read
@@ -46,6 +48,7 @@ Via [BRAT](https://github.com/TfTHacker/obsidian42-brat): add the repository
 | Password | The server password (`OPENCODE_PASSWORD` on the server side) |
 | Vault directory on server | Absolute path the sessions run in, e.g. `/home/po/vaults/cegep` |
 | Default model | `provider/model`; leave empty for the server default |
+| Custom slash commands | One per line as `name = prompt`; `{text}` is replaced by the text after the command |
 
 The password is stored in the plugin's `data.json` inside your vault. Use HTTPS if the
 server is reachable from the internet, and treat the password as root-equivalent: an
@@ -54,7 +57,7 @@ OpenCode agent can run shell commands on the machine it runs on.
 ## Usage
 
 - Click the robot ribbon icon, or run **OpenCode: Open OpenCode (homeserver)**.
-- Type a message and press <kbd>Cmd/Ctrl</kbd>+<kbd>Enter</kbd> (or **Send**).
+- Type a message and press <kbd>Enter</kbd> to send (<kbd>Shift</kbd>+<kbd>Enter</kbd> for a newline, or use **Send**).
 - **New** starts a fresh session; type `@` to link a vault file (the agent reads the
   path itself). On iPad/iPhone the Link file button opens the same picker using recent
   files. On macOS the Link file button is hidden.
