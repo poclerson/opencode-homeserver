@@ -362,6 +362,18 @@ class OpencodeView extends ItemView {
     try {
       const r = await this.req('POST', '/api/session', { location: { directory: this.plugin.settings.directory } });
       this.sessionId = r.data.id;
+      if (this.plugin.settings.model) {
+        const parts = this.plugin.settings.model.split('/');
+        const providerID = parts[0];
+        const modelId = parts.slice(1).join('/');
+        if (providerID && modelId) {
+          try {
+            await this.req('POST', '/api/session/' + this.sessionId + '/model', { model: { providerID, id: modelId } });
+          } catch (e) {
+            new Notice('OpenCode: could not set model: ' + e.message);
+          }
+        }
+      }
       new Notice('OpenCode: new session');
       if (autoAttach && Platform.isIosApp) {
         const file = this.app.workspace.getActiveFile();
@@ -513,13 +525,13 @@ class OpencodeView extends ItemView {
     this.messages.push({ role: 'user', text: displayText, attachments: attachments || [] });
     this.messages.push({ role: 'assistant', text: '' });
     this.forceScroll = true;
+    this.isBusy = true;
+    this.turnStartedAt = Date.now();
     this.renderMessages();
     this.inputEl.value = '';
     this.attachments = [];
     this.renderAttachments();
-    this.isBusy = true;
     this.setBusy(true);
-    this.turnStartedAt = Date.now();
     try {
       await this.req('POST', '/api/session/' + this.sessionId + '/command', { name, text: args || '' });
       this.startPolling();
@@ -832,13 +844,13 @@ class OpencodeView extends ItemView {
     this.messages.push({ role: 'user', text, attachments });
     this.messages.push({ role: 'assistant', text: '' });
     this.forceScroll = true;
+    this.isBusy = true;
+    this.turnStartedAt = Date.now();
     this.renderMessages();
     this.inputEl.value = '';
     this.attachments = [];
     this.renderAttachments();
-    this.isBusy = true;
     this.setBusy(true);
-    this.turnStartedAt = Date.now();
 
     try {
       await this.req('POST', '/api/session/' + this.sessionId + '/prompt', { text: promptText });
@@ -851,6 +863,35 @@ class OpencodeView extends ItemView {
     }
   }
 
+  isTerminalFinish(finish) {
+    return !!finish && finish !== 'tool-calls';
+  }
+
+  turnErrorText(msgs) {
+    const list = msgs || [];
+    const assistants = list.filter(m => m.type === 'assistant');
+    const last = assistants[assistants.length - 1];
+    const lastCreated = (last && last.time && last.time.created) || 0;
+    let failedIdle = null;
+    for (let i = list.length - 1; i >= 0; i--) {
+      const m = list[i];
+      if (m.type === 'idle' && m.outcome === 'failed') {
+        const created = (m.time && m.time.created) || 0;
+        if (lastCreated) {
+          if (created >= lastCreated - 1000) { failedIdle = m; break; }
+        } else if (!this.turnStartedAt || created >= this.turnStartedAt - 5000) {
+          failedIdle = m;
+          break;
+        }
+      }
+    }
+    const err = (last && last.error) || (failedIdle && failedIdle.error);
+    const msg = (err && err.data && err.data.message) || (err && err.message) || (typeof err === 'string' ? err : '');
+    if (msg) return 'Error: ' + msg;
+    if ((last && last.finish === 'error') || failedIdle) return 'Error: the agent turn failed';
+    return '';
+  }
+
   startPolling() {
     if (this.pollTimer) clearInterval(this.pollTimer);
     let lastCount = 0;
@@ -861,18 +902,25 @@ class OpencodeView extends ItemView {
         const msgs = (r && r.data) || [];
         // find assistant messages
         const assistants = msgs.filter(m => m.type === 'assistant');
+        const lastAssistant = assistants[assistants.length - 1];
+        const errText = this.turnErrorText(msgs);
         if (assistants.length > 0) {
-          const last = assistants[assistants.length - 1];
-          const text = (last.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
-          this.messages[this.messages.length - 1].text = text;
+          const text = (lastAssistant.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+          if (text) {
+            this.messages[this.messages.length - 1].text = text;
+          } else if (errText) {
+            this.messages[this.messages.length - 1].text = errText;
+          }
+          this.renderMessages();
+        } else if (errText) {
+          this.messages[this.messages.length - 1].text = errText;
           this.renderMessages();
         }
         // surface permission requests as they arrive
         await this.checkPermissions();
-        // check for idle/completion
-        const idle = msgs.find(m => m.type === 'idle');
-        const lastAssistant = assistants[assistants.length - 1];
-        const done = !!idle || (lastAssistant && (lastAssistant.finish || lastAssistant.time?.completed));
+        // done only on a terminal finish (stop/length/error/...), never on a
+        // mid-turn 'tool-calls' step; a failed turn with no assistant counts too
+        const done = (!!lastAssistant && this.isTerminalFinish(lastAssistant.finish)) || (!assistants.length && !!errText);
         if (done) {
           // permission requests?
           await this.checkPermissions();
@@ -1049,14 +1097,15 @@ class OpencodeView extends ItemView {
           const parsed = this.splitAttachments(m.text || '');
           this.messages.push({ role: 'user', text: parsed.text, attachments: files.concat(parsed.attachments) });
         } else if (m.type === 'assistant') {
-          const text = (m.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+          const rawText = (m.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+          const text = rawText || this.turnErrorText([m]);
           const durationMs = (m.time && m.time.completed && m.time.created) ? m.time.completed - m.time.created : undefined;
           this.messages.push({ role: 'assistant', text, durationMs });
         }
       }
       const assistants = msgs.filter(m => m.type === 'assistant');
       const lastAssistant = assistants.length ? assistants[assistants.length - 1] : null;
-      const busy = !!lastAssistant && !lastAssistant.finish && !(lastAssistant.time && lastAssistant.time.completed);
+      const busy = !!lastAssistant && !this.isTerminalFinish(lastAssistant.finish);
       this.isBusy = busy;
       this.setBusy(busy);
       if (busy) this.startPolling();
@@ -1127,7 +1176,7 @@ class OpencodeView extends ItemView {
       const msgEl = group.createDiv({ cls: 'oc-msg oc-msg-' + m.role + ' ' + m.role });
       if (m.role === 'user') this.renderChips(msgEl, m.attachments);
       const isLast = idx === this.messages.length - 1;
-      if (m.role === 'assistant' && !m.text && isLast) {
+      if (m.role === 'assistant' && !m.text && isLast && this.isBusy) {
         const typing = msgEl.createDiv({ cls: 'oc-typing' });
         typing.createSpan();
         typing.createSpan();
