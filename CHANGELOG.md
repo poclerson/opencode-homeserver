@@ -3,6 +3,13 @@
 All notable changes to this plugin are documented here.
 The version in `package.json`, `manifest.json` and `versions.json` is kept in sync.
 
+## [0.7.1] - 2026-12-10
+
+### Fixed
+
+- Creating a new chat now focuses the text input.
+- The Open OpenCode command now also focuses the composer (caret at end), and a dedicated **OpenCode: Focus chat input** palette command jumps to the panel and focuses it on demand.
+
 ## [0.7.0] - 2026-12-10
 
 ### Added

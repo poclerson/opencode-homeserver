@@ -15,7 +15,7 @@ server with the server's filesystem and tools — your phone or tablet is only a
 - Permission cards when the agent asks to run a tool
 - Copy button on each reply
 - **Slash commands** — type `/` for `/new`, `/stop`, your custom commands (Settings), the server's own commands, and server skills (triggered as prompt attachments)
-- **Palette commands** — `OpenCode: New chat`, `Stop reply`, `Ask about selection`, `Attach active note`, `Chat history`, `Copy last reply`, plus one per custom slash command
+- **Palette commands** — `OpenCode: New chat`, `Focus chat input`, `Stop reply`, `Ask about selection`, `Attach active note`, `Chat history`, `Copy last reply`, plus one per custom slash command
 - Strength picker next to the model picker, populated from the selected model's variants
 - Enter sends, Shift+Enter inserts a newline
 - Model picker populated from the server's model list
