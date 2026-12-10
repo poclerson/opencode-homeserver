@@ -3,6 +3,18 @@
 All notable changes to this plugin are documented here.
 The version in `package.json`, `manifest.json` and `versions.json` is kept in sync.
 
+## [0.5.0] - 2026-12-10
+
+### Added
+
+- Server skills in the `/` popup: skills from `GET /api/skill` are listed alongside commands, and sending `/<skill> …` attaches the skill to the prompt (`skills: [{id}]`), triggering it on the server.
+- Strength picker (reasoning effort/variant) immediately right of the model picker in the composer. Its options update dynamically from the selected model's variants (`minimal`, `low`, `medium`, `high`, `xhigh`, `max`, …), it persists across sessions, and it is applied via the model endpoint's `variant`. Models without variants disable the picker.
+
+### Fixed
+
+- Replies could stay in the pending/typing state forever. Done-detection now only stops on a terminal finish (`stop`, `error`, …), never on a mid-turn `tool-calls` step; failed turns surface the server's error message (e.g. free-tier limit) instead of an endless typing indicator, which now only shows while a reply is actually in flight.
+- New sessions now apply the configured model (and strength) instead of silently using the server default while the picker showed your selection.
+
 ## [0.4.0] - 2026-12-09
 
 ### Added

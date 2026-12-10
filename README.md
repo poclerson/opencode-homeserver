@@ -12,7 +12,8 @@ server with the server's filesystem and tools — your phone or tablet is only a
 - Streaming-style polling for replies, no websockets required
 - Permission cards when the agent asks to run a tool
 - Copy button on each reply
-- **Slash commands** — type `/` for `/new`, `/stop`, your custom commands (Settings), and the server's own commands
+- **Slash commands** — type `/` for `/new`, `/stop`, your custom commands (Settings), the server's own commands, and server skills (triggered as prompt attachments)
+- Strength picker next to the model picker, populated from the selected model's variants
 - Enter sends, Shift+Enter inserts a newline
 - Model picker populated from the server's model list
 - **Link files** — type `@` (or use the Link file button on mobile) to attach a vault
