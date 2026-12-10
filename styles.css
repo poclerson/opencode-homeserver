@@ -4,26 +4,25 @@
 .oc-status-wrap { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 .oc-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-faint); flex: 0 0 8px; }
 .oc-status { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.oc-messages { flex: 1; overflow-y: auto; padding: 16px 14px 8px; display: flex; flex-direction: column; gap: 18px; }
+.oc-messages { flex: 1; overflow-y: auto; padding: 18px 16px 10px; display: flex; flex-direction: column; gap: 22px; }
 .oc-empty { margin: auto; text-align: center; color: var(--text-muted); max-width: 240px; padding: 24px 0; }
 .oc-empty-icon { width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 50%; background: var(--background-modifier-hover); color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
 .oc-empty-icon svg { width: 22px; height: 22px; display: block; }
 .oc-empty-title { font-size: 14px; font-weight: 600; color: var(--text-normal); margin-bottom: 4px; }
 .oc-empty-hint { font-size: 12px; line-height: 1.5; }
-.oc-group { display: flex; flex-direction: column; gap: 6px; }
-.oc-msg-head { display: flex; align-items: center; gap: 7px; min-height: 22px; }
-.oc-avatar { width: 22px; height: 22px; border-radius: 50%; background: var(--background-modifier-hover); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 22px; }
-.oc-avatar svg { width: 13px; height: 13px; display: block; }
-.oc-role { font-size: 12px; font-weight: 600; color: var(--text-normal); }
-.oc-msg { padding: 2px 0 0; }
-.oc-msg.user { align-self: flex-end; max-width: 88%; background: var(--interactive-accent); color: var(--text-on-accent); padding: 8px 12px; border-radius: 16px 16px 4px 16px; }
-.oc-msg .oc-body { font-size: 14px; line-height: 1.6; color: var(--text-normal); overflow-wrap: anywhere; }
+.oc-group { display: flex; flex-direction: column; gap: 10px; }
+.oc-msg { padding: 0; }
+.oc-msg.user { align-self: stretch; background: var(--background-modifier-hover); border: 1px solid var(--background-modifier-border); color: var(--text-normal); padding: 12px 14px; border-radius: 12px; }
+.oc-msg .oc-body { font-size: 15px; line-height: 1.65; color: var(--text-normal); overflow-wrap: anywhere; }
 .oc-msg.user .oc-body { color: inherit; }
 .oc-msg .oc-body p { margin: 0 0 8px; }
 .oc-msg .oc-body p:last-child { margin-bottom: 0; }
 .oc-msg .oc-body pre { overflow-x: auto; }
 .oc-msg .oc-body > *:last-child { margin-bottom: 0; }
-.oc-msg-actions { display: flex; align-items: center; margin-top: 2px; }
+.oc-worked { display: flex; align-items: center; gap: 7px; color: var(--text-faint); font-size: 12px; margin-top: 10px; }
+.oc-worked-icon { display: inline-flex; flex: 0 0 auto; }
+.oc-worked-icon svg { width: 14px; height: 14px; display: block; }
+.oc-msg-actions { display: flex; align-items: center; justify-content: flex-end; margin-top: 2px; }
 .oc-copy-btn { width: 28px; height: 28px; border: none; border-radius: 6px; background: transparent; color: var(--text-faint); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; margin: 0; flex: 0 0 28px; box-shadow: none; }
 .oc-copy-btn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
 .oc-copy-btn svg { width: 14px; height: 14px; display: block; }
@@ -33,11 +32,13 @@
 .oc-typing span:nth-child(3) { animation-delay: 0.3s; }
 @keyframes oc-blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .oc-typing span { animation: none; } }
-.oc-bottom { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
-.oc-pickers { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap !important; width: 100%; }
-.oc-pickers select { flex: 1 1 0; min-width: 0; font-size: 12px; font-weight: 500; color: var(--text-muted); background: transparent; border: none; box-shadow: none; padding: 4px 2px; }
-.oc-pickers select:hover { color: var(--text-normal); }
-.oc-history { max-width: none; }
+.oc-bottom { display: flex; flex-direction: column; gap: 6px; padding: 6px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.oc-composer-tools { display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
+.oc-tool-btn { width: 36px; height: 36px; border: none; border-radius: 8px; background: transparent; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; margin: 0; flex: 0 0 36px; box-shadow: none; }
+.oc-tool-btn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+.oc-tool-btn svg { width: 17px; height: 17px; display: block; }
+.oc-model-select { flex: 0 1 170px; min-width: 0; max-width: 52%; font-size: 13px; font-weight: 500; color: var(--text-muted); background: transparent; border: none; box-shadow: none; padding: 6px 4px; border-radius: 999px; }
+.oc-model-select:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
 .oc-input-area { display: flex; flex-direction: column; gap: 2px; width: 100%; border: 1px solid var(--background-modifier-border); border-radius: 16px; background: var(--background-primary); padding: 6px 6px 4px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06); box-sizing: border-box; }
 .oc-input-area:focus-within { border-color: var(--text-faint); }
 .oc-view .oc-input-area textarea { width: 100%; resize: none; font-size: 14px; padding: 8px 10px; line-height: 1.45; box-sizing: border-box; border: none; background: transparent; box-shadow: none; color: var(--text-normal); }
@@ -47,7 +48,7 @@
 .oc-attachments { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 6px 0; }
 .oc-msg .oc-attachments { padding: 0 0 6px; margin-bottom: 0; }
 .oc-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--background-modifier-border); background: var(--background-modifier-hover); color: var(--text-accent); font-size: 12px; font-weight: 500; line-height: 1.5; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.oc-msg.user .oc-chip { background: rgba(255, 255, 255, 0.18); border-color: transparent; color: inherit; }
+.oc-msg.user .oc-chip { background: transparent; border-color: var(--background-modifier-border); color: var(--text-accent); }
 .oc-chip-x { cursor: pointer; opacity: 0.55; font-weight: 700; }
 .oc-chip-x:hover { opacity: 1; }
 .oc-mention-popup { display: none; border: 1px solid var(--background-modifier-border); border-radius: 12px; background: var(--background-primary); max-height: 280px; overflow-y: auto; padding: 6px; margin-bottom: 4px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); }
@@ -60,8 +61,9 @@
 .oc-view .oc-icon-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%; border: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; background: transparent; color: var(--text-normal); padding: 0; margin: 0; flex: 0 0 44px; overflow: hidden; box-sizing: border-box; box-shadow: none; }
 .oc-view .oc-icon-btn:hover { background: var(--background-modifier-hover) !important; }
 .oc-view .oc-icon-btn svg { width: 20px; height: 20px; display: block; color: currentColor; }
-.oc-view .oc-icon-btn.oc-send { background: var(--interactive-accent) !important; color: var(--text-on-accent) !important; }
-.oc-view .oc-icon-btn.oc-send:hover { background: var(--interactive-accent) !important; opacity: 0.88; }
+.oc-view .oc-icon-btn.oc-send { background: var(--background-modifier-hover) !important; color: var(--text-muted) !important; }
+.oc-view .oc-icon-btn.oc-send-ready { background: var(--interactive-accent) !important; color: var(--text-on-accent) !important; }
+.oc-view .oc-icon-btn.oc-send-ready:hover { background: var(--interactive-accent) !important; opacity: 0.88; }
 .oc-view .oc-icon-btn.oc-stop { border-radius: 12px; background: var(--text-error) !important; color: white !important; }
 .oc-view .oc-icon-btn.oc-stop:hover { opacity: 0.9; background: var(--text-error) !important; }
 .oc-perms { display: flex; flex-direction: column; gap: 8px; }
@@ -74,4 +76,4 @@
 .oc-perm-detail { font-size: 12px; line-height: 1.5; color: var(--text-muted); overflow-wrap: anywhere; margin-bottom: 8px; }
 .oc-perm-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 body.is-mobile .oc-input-area textarea,
-body.is-mobile .oc-pickers select { font-size: 16px; }
+body.is-mobile .oc-model-select { font-size: 16px; }
