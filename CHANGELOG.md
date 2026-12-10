@@ -3,6 +3,16 @@
 All notable changes to this plugin are documented here.
 The version in `package.json`, `manifest.json` and `versions.json` is kept in sync.
 
+## [0.6.0] - 2026-12-10
+
+### Added
+
+- Step-by-step agent progress: live turns show an activity line (spinner, what the agent is doing now, elapsed time) and every step as it happens — reasoning as a collapsed "Thinking" card, tool calls as cards with an icon by tool type, a summarized input (command, file basename, …), and a running/completed/error status. Cards expand to show the full input and output; history replays the same steps.
+
+### Fixed
+
+- Message text can now be highlighted and copied (mouse drag / Ctrl+C on desktop, long-press on mobile): Obsidian panes default to `user-select: none`, which the chat now overrides for message content while keeping buttons non-selectable.
+
 ## [0.5.0] - 2026-12-10
 
 ### Added

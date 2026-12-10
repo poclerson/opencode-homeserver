@@ -10,6 +10,8 @@ server with the server's filesystem and tools — your phone or tablet is only a
 
 - A side-panel chat view that creates and drives a real OpenCode session
 - Streaming-style polling for replies, no websockets required
+- Step-by-step progress: reasoning and tool-call cards with live status, expandable to input/output
+- Message text is selectable and copyable
 - Permission cards when the agent asks to run a tool
 - Copy button on each reply
 - **Slash commands** — type `/` for `/new`, `/stop`, your custom commands (Settings), the server's own commands, and server skills (triggered as prompt attachments)
