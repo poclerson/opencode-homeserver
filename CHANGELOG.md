@@ -1,0 +1,69 @@
+# Changelog
+
+All notable changes to this plugin are documented here.
+The version in `package.json`, `manifest.json` and `versions.json` is kept in sync.
+
+## [0.2.4] - 2026-11-30
+
+### Added
+
+- `@` file autocomplete popup with up to 10 matching files.
+- On iPadOS/iOS, the Link file button opens the same popup using Obsidian's recent files.
+- Tab selects the focused autocomplete option.
+- Up/Down arrows move the focused option; Enter also selects it.
+- Escape closes the popup.
+
+### Changed
+
+- The Link file button is hidden on macOS; use `@` instead.
+
+## [0.2.3] - 2026-11-30
+
+### Changed
+
+- Attaching a note now adds its path as an `@filename` reference instead of pasting the full note contents.
+- Attached files appear as dark-blue `@filename` chips on a light-blue background, both above the prompt input and in sent user messages.
+- New chats on iOS/iPadOS auto-attach the active note as a path reference.
+- History messages parse leading `@path` references back into chips.
+
+## [0.2.2] - 2026-11-30
+
+### Changed
+
+- Prompt input is now full width.
+- Action buttons moved below the prompt input.
+- Prompt input height is 4 lines on iPad and macOS, and 2 lines on iPhone.
+- Send button is aligned to the right in the action row.
+
+## [0.2.1] - 2026-11-30
+
+### Fixed
+
+- iPad buttons showed a placeholder dot instead of the real icon. Icons are now rendered as inline SVGs directly instead of relying on Obsidian's icon lookup.
+- iPad prompt input stayed short and buttons kept mobile default sizing. Critical sizes are now applied inline and the plugin CSS is injected on load, so a stale `styles.css` cannot override them.
+- Prompt input minimum height increased to 56px.
+
+## [0.2.0] - 2026-11-30
+
+### Added
+
+- Chat history dropdown for viewing and switching between sessions.
+- On iOS/iPadOS, creating a new chat automatically attaches the active note as context. macOS is unchanged.
+
+### Changed
+
+- Moved the model picker and history picker into a single bottom bar.
+- Moved New and Attach note into the input row as round icon buttons.
+- Send becomes a red square Stop button while the agent is answering.
+- Prompt input is taller, with round buttons sized to match.
+- Improved mobile styling: fixed square/circular button sizing, icon fallbacks, and 16px form text on mobile.
+
+### Fixed
+
+- Buttons rendering as ovals on iPad.
+- Buttons rendering without an icon on iPad when the icon set fallback is unavailable.
+- Model and history pickers wrapping onto separate lines.
+
+## [0.1.0] - 2026-11-28
+
+- Initial release: chat view, streaming-style polling, permission cards, model picker, and Attach note.

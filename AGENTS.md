@@ -15,9 +15,11 @@ The agent runs on that server; the plugin is only a client. Works on desktop and
 | `manifest.json` | id `opencode-homeserver`, version is the release version |
 | `styles.css` | panel styling |
 | `versions.json` | `{ "<plugin version>": "<min Obsidian version>" }` |
+| `package.json` | metadata and the `check` script; no dependencies |
+| `CHANGELOG.md` | user-facing history of fixes and features |
 | `.github/workflows/release.yml` | tag → release with `main.js`, `manifest.json`, `styles.css` |
 
-There is no bundler, no `package.json`, no dependencies. `main.js` is shipped as written.
+There is no bundler and no runtime dependencies. `main.js` is shipped as written.
 
 ## Hard constraints
 
@@ -42,7 +44,7 @@ always `opencode` and only the password varies (`OPENCODE_PASSWORD` server-side)
 | health | `GET /api/project` |
 | models | `GET /api/model` → `{ data: [{ providerID, id, name }] }` |
 | new session | `POST /api/session` `{ location: { directory } }` → `data.id` |
-| prompt | `POST /api/session/{id}/prompt` `{ text }` |
+| prompt | `POST /api/session/{id}/prompt` `{ prompt: { text } }` |
 | model | `POST /api/session/{id}/model` `{ model: { providerID, id } }` |
 | transcript | `GET /api/session/{id}/message` (polled) |
 | permissions | `GET /api/session/{id}/permission` → pending requests |
@@ -64,7 +66,8 @@ node --check main.js                 # syntax
 ```
 
 Then install into a scratch vault, reload the plugin, and exercise: connection status,
-model list, **New**, send a message, a permission card, **Attach note**.
+model list, **New**, send a message, a permission card, the `@` file popup (type to
+filter, Tab to select), and the Link file button on mobile.
 
 Against a real server:
 
@@ -75,12 +78,13 @@ curl -u opencode:<password> -s https://<host>/api/model   | head -c 200
 
 ## Releasing
 
-1. Bump `version` in `manifest.json` and add the same key to `versions.json`.
-2. Commit.
-3. Tag with the bare version (no `v` prefix, matching the sibling plugins) and push:
+1. Bump `version` in `manifest.json`, `package.json`, and add the same key to `versions.json`.
+2. Add an entry to `CHANGELOG.md`.
+3. Commit.
+4. Tag with the bare version (no `v` prefix, matching the sibling plugins) and push:
 
 ```bash
-git tag 0.1.1 && git push origin 0.1.1
+git tag 0.2.0 && git push origin 0.2.0
 ```
 
 The workflow checks that the tag equals `manifest.json`'s version, then creates a release

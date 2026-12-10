@@ -12,7 +12,8 @@ server with the server's filesystem and tools — your phone or tablet is only a
 - Streaming-style polling for replies, no websockets required
 - Permission cards when the agent asks to run a tool
 - Model picker populated from the server's model list
-- **Attach note** — pushes the active note's text into the prompt as context
+- **Link files** — type `@` (or use the Link file button on mobile) to attach a vault
+  file as an `@path` reference the agent can read
 - Uses Obsidian's `requestUrl`, so no CORS or Node/Electron APIs are needed
   (works on mobile, `isDesktopOnly: false`)
 
@@ -53,7 +54,9 @@ OpenCode agent can run shell commands on the machine it runs on.
 
 - Click the robot ribbon icon, or run **OpenCode: Open OpenCode (homeserver)**.
 - Type a message and press <kbd>Cmd/Ctrl</kbd>+<kbd>Enter</kbd> (or **Send**).
-- **New** starts a fresh session; **Attach note** prepends the active note to the prompt.
+- **New** starts a fresh session; type `@` to link a vault file (the agent reads the
+  path itself). On iPad/iPhone the Link file button opens the same picker using recent
+  files. On macOS the Link file button is hidden.
 - When the agent requests a permission, a card appears above the input.
 
 ## Development
