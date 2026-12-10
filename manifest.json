@@ -1,7 +1,7 @@
 {
   "id": "opencode-homeserver",
   "name": "OpenCode (homeserver)",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "minAppVersion": "1.5.0",
   "description": "Chat with the OpenCode agent running on your homeserver. Mobile-safe: uses Obsidian's requestUrl, no Node/Electron APIs.",
   "author": "poclerson",

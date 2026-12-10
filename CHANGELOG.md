@@ -3,6 +3,12 @@
 All notable changes to this plugin are documented here.
 The version in `package.json`, `manifest.json` and `versions.json` is kept in sync.
 
+## [0.7.0] - 2026-12-10
+
+### Added
+
+- Obsidian command palette commands (like Copilot's): **OpenCode: New chat**, **Stop reply**, **Ask about selection** (inserts the selected text into the composer), **Attach active note**, **Chat history**, and **Copy last reply** — plus one `OpenCode: /<name>` entry per custom slash command from Settings, expanding its template with the current selection as `{text}`.
+
 ## [0.6.1] - 2026-12-10
 
 ### Fixed
