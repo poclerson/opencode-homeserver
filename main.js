@@ -174,7 +174,8 @@ class OpencodePlugin extends Plugin {
     this.injectStyles();
     this.registerView(VIEW_TYPE, (leaf) => new OpencodeView(leaf, this));
     this.addRibbonIcon('bot', 'OpenCode', () => this.activateView());
-    this.addCommand({ id: 'open-opencode', name: 'Open OpenCode (homeserver)', callback: () => this.activateView() });
+    this.addCommand({ id: 'open-opencode', name: 'Open OpenCode (homeserver)', callback: () => this.focusPanel() });
+    this.addCommand({ id: 'focus-opencode-input', name: 'OpenCode: Focus chat input', callback: () => this.focusPanel() });
     this.addCommand({ id: 'new-opencode-chat', name: 'OpenCode: New chat', callback: async () => {
       const view = await this.openView();
       if (view) await view.newSession();
@@ -261,6 +262,21 @@ class OpencodePlugin extends Plugin {
     await this.activateView();
     const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE);
     return leaves && leaves[0] ? leaves[0].view : null;
+  }
+
+  async focusPanel() {
+    const view = await this.openView();
+    if (!view) return;
+    const focus = () => {
+      if (!view.inputEl) return;
+      view.inputEl.focus();
+      try {
+        const len = (view.inputEl.value || '').length;
+        view.inputEl.setSelectionRange(len, len);
+      } catch (e) { /* ignore */ }
+    };
+    focus();
+    window.setTimeout(focus, 100);
   }
 
   getViewIfOpen() {
